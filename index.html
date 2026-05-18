@@ -684,7 +684,7 @@ const gen14Data = {
   '奕': [
     { key: 'เคี่ยงฮ้อ', label: '吳鳳泰 / 吳劲好 · เคี่ยงฮ้อ เซี่ยงอึ๋ง', gender: 'male' },
     { key: 'อากู๊',     label: 'อากู๊',     gender: 'female' },
-    { key: 'จุกฮ้อ',   label: '吳鳳廷 / 吳足好 · จุกฮ้อ เซี่ยงอึ๋ง',      gender: 'male', highlight: true },
+    { key: 'จุกฮ้อ',   label: '吳鳳廷 / 吳足好 · จุกฮ้อ เซี่ยงอึ๋ง', sub: 'ลูกหลานรวม 80 คน', gender: 'male', highlight: true },
   ],
   '景': [
     { key: '景_โต',  label: 'บุตรชายคนโต · ชาย 4 หญิง 3',  gender: 'male' },
@@ -806,24 +806,25 @@ const gen15Data = {
 // ══════════════════════════════════════════════════
 const gen16Data = {
   // สาย 吳岐应
-  '吴永贤': { cards: ['吴俊辉 · อู๋จวิ้นฮุย','吴俊斌 · อู๋จวิ้นปิน'], gender: ['blue','blue'] },
+  '吴永贤': { cards: ['吴俊辉 · อู๋จวิ้นฮุย','吴俊斌 · อู๋จวิ้นปิน'], gender: ['male','male'] },
   '吴惠贤': { cards: ['吴俊波 · อู๋จวิ้นปอ'], gender: ['blue'] },
-  '吴锦贤': { cards: ['吴俊晓 · อู๋จวิ้นเสี่ยว','吴晓义 · อู๋เสี่ยวอี้'], gender: ['blue','blue'] },
+  '吴锦贤': { cards: ['吴俊晓 · อู๋จวิ้นเสี่ยว','吴晓义 · อู๋เสี่ยวอี้'], gender: ['male','male'] },
   '吴小贤': { cards: ['吴俊标 · อู๋จวิ้นเปียว','吴伟标 · อู๋เว่ยเปียว'], gender: ['blue','blue'] },
   '吴永强': { cards: ['吴俊佳 · อู๋จวิ้นเจีย'], gender: ['blue'] },
-  '吴旭强': { cards: ['?'], gender: ['gray'] },
+  '吴旭强': { cards: ['吴启航 · อู๋ฉี่หัง'], gender: ['male'] },
   // สาย 吳凤辉
-  '客喜': { cards: ['?'], gender: ['gray'] },
-  '客昌': { cards: ['?'], gender: ['gray'] },
-  '新中': { cards: ['?'], gender: ['gray'] },
-  '南昌':    { cards: ['?'], gender: ['gray'] },
-  '永利_亮': { cards: ['?'], gender: ['gray'] },
-  '南琪':    { cards: ['?'], gender: ['gray'] },
-  '南钰':    { cards: ['?'], gender: ['gray'] },
-  '潮昌': { cards: ['?'], gender: ['gray'] },
-  '永才': { cards: ['?'], gender: ['gray'] },
-  '永台': { cards: ['?'], gender: ['gray'] },
-  '永回': { cards: ['?'], gender: ['gray'] },
+  '永常': { cards: [], gender: [] },
+  '客喜': { cards: [], gender: [] },
+  '客昌': { cards: ['吴安仁 · อู๋อานเหริน'], gender: ['male'] },
+  '新中': { cards: [], gender: [] },
+  '南昌': { cards: ['吴海威 · อู๋ไห่เวย','吴海周 · อู๋ไห่โจว','吴海宁 · อู๋ไห่หนิง'], gender: ['male','male','male'] },
+  '永利_亮': { cards: ['吴志华 · อู๋จื้อหัว','吴细胜 · อู๋ซี่เซิ่ง'], gender: ['male','male'] },
+  '南琪':    { cards: ['吴明福 · อู๋หมิงฝู','吴武穆 · อู๋อู่มู่','吴福鹏 · อู๋ฝูเผิง'], gender: ['male','male','male'] },
+  '南钰':    { cards: ['吴锦业 · อู๋จิ่นเย่','吴伟业 · อู๋เว่ยเย่'], gender: ['male','male'] },
+  '潮昌': { cards: [], gender: [] },
+  '永才': { cards: ['吴益着 · อู๋อี้จั๋ว','吴益逊 · อู๋อี้ซฺวิ้น'], gender: ['male','male'] },
+  '永台': { cards: ['吴绿逊 · อู๋ลฺวี่ซฺวิ้น','吴俊修 · อู๋จวิ้นซิว'], gender: ['male','male'] },
+  '永回': { cards: ['吴俊卿 · อู๋จวิ้นชิง','吴俊鍋 · อู๋จวิ้นกั้ว','吴俊盛 · อู๋จวิ้นเซิ่ง'], gender: ['male','male','male'] },
   'ทรงฤทธิ์': { cards: ['หมินฝุก','?','หมวยเล็ก','สมบัติ ฤทธิ์บัณทิต','?','อ้อน','เยาวพา','สันติสุข'], gender: ['gray','gray','gray','gray','gray','gray','gray','gray'] },
   'หลี่ชุ้น': { cards: ['?','?'], gender: ['gray','gray'] },
   'จู๊':       { cards: ['?'], gender: ['gray'] },
@@ -850,7 +851,13 @@ const gen16Data = {
 // ข้อมูลรุ่น 17
 // ══════════════════════════════════════════════════
 const gen17Data = {
-  'ณัฐ':  { cards: ['ซานซี · 吴山曦'], gender: ['gray'], note: 'คู่สมรส: ออม' },
+  '吴益着 · อู๋อี้จั๋ว': { cards: ['吴昊鵬 · อู๋เฮ่าเผิง'], gender: ['male'] },
+  '吴益逊 · อู๋อี้ซฺวิ้น': { cards: ['吴佳豪 · อู๋เจียเฮา'], gender: ['male'] },
+  '吴绿逊 · อู๋ลฺวี่ซฺวิ้น': { cards: ['吴不客 · อู๋บู้เค่อ','吴不波 · อู๋บู้ปอ'], gender: ['male','male'] },
+  '吴俊修 · อู๋จวิ้นซิว': { cards: ['吴倍中 · อู๋เป้ยจง'], gender: ['male'] },
+  '吴海威 · อู๋ไห่เวย': { cards: ['吴昊坤 · อู๋เฮ่าคุน'], gender: ['male'] },
+  '吴俊斌 · อู๋จวิ้นปิน': { cards: ['吴霖润 · อู๋หลินรุ่น'], gender: ['male'] },
+  '吴俊晓 · อู๋จวิ้นเสี่ยว': { cards: ['吴润涛 · อู๋รุ่นเทา','吴润宇 · อู๋รุ่นยฺวี่'], gender: ['male','male'] },
   'หมิว': { cards: ['เอซ','เบลซ'], gender: ['gray','gray'], note: 'คู่สมรส: เอ็กซ์' },
   'ปิยะ': { cards: ['ศรุจตา','วริศ'], gender: ['gray','gray'] },
   'ประวัติ_14_2':  { cards: ['?'], gender: ['gray'] },
@@ -1019,14 +1026,16 @@ function showGen16(name, btn) {
   const label = document.getElementById('gen16-parent-label');
   label.textContent = data.note ? name + ' · ' + data.note : '';
 
-  container.innerHTML = data.cards.map((c, i) => {
-    const hasGen17 = gen17Data[c];
-    const g = data.gender[i];
-    const color = g === 'female' || g === 'pink' ? 'pink' : g === 'male' || g === 'blue' ? 'blue' : 'gray';
-    return `<div class="card card-${color}" style="text-align:center;min-width:80px;cursor:${hasGen17 ? 'pointer' : 'default'};" ${hasGen17 ? `onclick="showGen17('${c}', this)"` : ''}>
-      <div class="name-th">${c}</div>
-    </div>`;
-  }).join('');
+  container.innerHTML = data.cards.length === 0
+    ? '<div style="color:var(--text-muted);font-size:13px;padding:8px 4px;">ไม่มีบุตร</div>'
+    : data.cards.map((c, i) => {
+        const hasGen17 = gen17Data[c];
+        const g = data.gender[i];
+        const color = g === 'female' || g === 'pink' ? 'pink' : g === 'male' || g === 'blue' ? 'blue' : 'gray';
+        return `<div class="card card-${color}" style="text-align:center;min-width:80px;cursor:${hasGen17 ? 'pointer' : 'default'};" ${hasGen17 ? `onclick="showGen17('${c}', this)"` : ''}>
+          <div class="name-th">${c}</div>
+        </div>`;
+      }).join('');
 
   document.getElementById('gen16-section').style.display = 'block';
   document.getElementById('arrow16').style.display = 'block';
