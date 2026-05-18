@@ -517,6 +517,7 @@
       <span class="gen-badge">รุ่นที่ 17 · 十七世 · 礼 · มารยาท, ประเพณี</span>
       <div class="gen-line"></div>
     </div>
+    <div id="gen17-parent-label" style="font-size:12px;color:var(--text-muted);padding-left:4px;margin-bottom:12px;"></div>
     <div id="gen17-children" class="siblings-row"></div>
   </div>
 
@@ -833,7 +834,7 @@ const gen16Data = {
   'ซุ้ยอึ๊ม_14_2': { cards: ['?'], gender: ['gray'] },
   'สุมิตร':      { cards: ['ประจักษ์','ประเสริฐ','วริศรา','ปิยะ'], gender: ['gray','gray','gray','blue'], note: 'คู่สมรส: ศรีสุวรรณ' },
   'นิพนธ์':      { cards: ['นิวัฒน์','โฆษิต · 吴敏能','นก','ปู'], gender: ['blue','blue','blue','pink'], note: 'คู่สมรส: สอาด' },
-  'ยุทธ':        { cards: ['ปุ่น','เสริมศักดิ์','เล็ก'], gender: ['pink','blue','pink'], note: 'คู่สมรส: แสงจันทร์' },
+  'ยุทธ':        { cards: ['จันทน์เจิม (ปุ่น)','เสริมศิลป์ (โร่)','นลินรัตน์ (เล็ก)'], gender: ['female','male','female'], note: 'คู่สมรส: แสงจันทร์' },
   'แสงสุรีย์':   { cards: ['พัชรี','อนุกูล','พิณรัตน์','จารุวัฒน์','ก้อย','อัญชลี','?'], gender: ['gray','gray','pink','blue','gray','gray','gray'], note: 'คู่สมรส: สมเกียรติ ก้วยไข่มุก' },
   'ถนัด':        { cards: ['มณี','คมเดช','เดียร์'], gender: ['pink','blue','gray'], note: 'คู่สมรส: สุภาภรณ์' },
   'เสี่ยมถอ':    { cards: ['ปฐมกุล','โกสินทร์','รัตนา'], gender: ['blue','blue','gray'], note: 'คู่สมรส: ธง ภูศรี' },
@@ -861,7 +862,8 @@ const gen17Data = {
   'โฆษิต · 吴敏能': { cards: ['?','เบญจพร'], gender: ['gray','gray'] },
   'นก':        { cards: ['เจตริน','?'], gender: ['gray','gray'] },
   'ปู':        { cards: ['พิชชารีย์'], gender: ['gray'] },
-  'เสริมศักดิ์':{ cards: ['?','?'], gender: ['gray','gray'] },
+  'จันทน์เจิม (ปุ่น)': { cards: [], gender: [], note: 'คู่สมรส: วุฒินันท์ (เอ๋) พิทักษ์สิทธิ์' },
+  'เสริมศิลป์ (โร่)':  { cards: ['?','?'], gender: ['gray','gray'], note: 'คู่สมรส: ปัญญารัตน์ ศรีสิทธิชัยกุล' },
   'พิณรัตน์':  { cards: ['?','?'], gender: ['gray','gray'] },
   'จารุวัฒน์': { cards: ['?','?','?'], gender: ['gray','gray','gray'] },
   'มณี':       { cards: ['?'], gender: ['gray'] },
@@ -1019,7 +1021,9 @@ function showGen16(name, btn) {
 
   container.innerHTML = data.cards.map((c, i) => {
     const hasGen17 = gen17Data[c];
-    return `<div class="card card-${data.gender[i]}" style="text-align:center;min-width:80px;cursor:${hasGen17 ? 'pointer' : 'default'};" ${hasGen17 ? `onclick="showGen17('${c}', this)"` : ''}>
+    const g = data.gender[i];
+    const color = g === 'female' || g === 'pink' ? 'pink' : g === 'male' || g === 'blue' ? 'blue' : 'gray';
+    return `<div class="card card-${color}" style="text-align:center;min-width:80px;cursor:${hasGen17 ? 'pointer' : 'default'};" ${hasGen17 ? `onclick="showGen17('${c}', this)"` : ''}>
       <div class="name-th">${c}</div>
     </div>`;
   }).join('');
@@ -1045,11 +1049,15 @@ function showGen17(name, el) {
   const data = gen17Data[name];
   if (!data) return;
 
-  document.getElementById('gen17-children').innerHTML = data.cards.map((c, i) =>
-    `<div class="card card-${data.gender[i]}" style="text-align:center;min-width:80px;">
+  document.getElementById('gen17-parent-label').textContent = data.note ? name + ' · ' + data.note : '';
+
+  document.getElementById('gen17-children').innerHTML = data.cards.map((c, i) => {
+    const g = data.gender[i];
+    const color = g === 'female' || g === 'pink' ? 'pink' : g === 'male' || g === 'blue' ? 'blue' : 'gray';
+    return `<div class="card card-${color}" style="text-align:center;min-width:80px;">
       <div class="name-th">${c}</div>
-    </div>`
-  ).join('');
+    </div>`;
+  }).join('');
 
   document.getElementById('gen17-section').style.display = 'block';
   document.getElementById('arrow17').style.display = 'block';
